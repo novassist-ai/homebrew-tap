@@ -1,52 +1,66 @@
-# Novassist-ai Tap
+# NovAssist Homebrew tap
 
-## How do I install these formulae?
+This tap contains the Homebrew formulae of NovAssist.
 
-`brew install novassist-ai/tap/<formula>`
+## Install a formula
 
-Or `brew tap novassist-ai/tap` and then `brew install <formula>`.
+```bash
+brew tap novassist-ai/tap
+brew install <formula>
+```
 
-Or, in a `brew bundle` `Brewfile`:
+In a `Brewfile`:
 
 ```ruby
 tap "novassist-ai/tap"
 brew "<formula>"
 ```
 
-## Formulae
+## `vpn-node-builder`
 
-### `vpn-node-builder`
+This formula installs the launcher of the MyCS VPN node builder CLI. The launcher
+runs the CLI in a Docker container. [Docker](https://docs.docker.com/get-docker/)
+is necessary.
 
-Docker-hosted MyCS VPN node builder CLI. Installs launchers:
+| Command | Docker image | Channel |
+|---------|--------------|---------|
+| `vpnb` | `ghcr.io/novassist-ai/vpn-node-builder:latest` | Production |
+| `vpnb-dev` | `ghcr.io/novassist-ai/vpn-node-builder:dev` | Development |
 
-| Command | Image |
-|---------|--------|
-| `vpnb` | `ghcr.io/novassist-ai/vpn-node-builder:latest` |
-| `vpnb-dev` | `ghcr.io/novassist-ai/vpn-node-builder:dev` |
+1. Install the formula:
+
+   ```bash
+   brew tap novassist-ai/tap
+   brew install vpn-node-builder
+   ```
+
+2. Show the help text. The first command also downloads the Docker image:
+
+   ```bash
+   vpnb --help
+   ```
+
+### Update
 
 ```bash
-brew tap novassist-ai/tap
-brew install vpn-node-builder
-
-vpnb --help                   # prod :latest
-vpnb-dev --help               # dev tip :dev
-vpnb update                   # re-pull :latest
-vpnb-dev update               # re-pull :dev
+brew update && brew upgrade vpn-node-builder    # The launcher
+vpnb update                                     # The Docker image
 ```
 
-Optional tip install of the launcher script from the `dev` branch:
+`brew upgrade` does not update the Docker image. To get a new release, run the two
+commands.
 
-```bash
-brew install --HEAD vpn-node-builder
-```
+### Other options
 
-Requires Docker. Override with `VPNB_IMAGE`. See
-[mycs-node vpn-node-builder docs](https://github.com/novassist-ai/mycs-node/tree/main/apps/clients/vpn-node-builder/docs/installation.md).
+- To use a specified Docker image, set `VPNB_IMAGE`.
+- To install the launcher from the `dev` branch, run
+  `brew install --HEAD vpn-node-builder`.
 
-The stable formula is bumped automatically from `mycs-node` after each successful
-prod vpn-node-builder release (`vpnb_X.Y.Z`). Dev image tips stay on `:dev` and
-do not change this formula.
+For more data, see the
+[CLI documentation](https://github.com/novassist-ai/mycs-node/tree/main/apps/clients/vpn-node-builder).
 
-## Documentation
+## How the formula gets updates
 
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+The production workflow of `mycs-node` updates the formula after each `vpnb_X.Y.Z`
+release. Do not change the version in the formula manually. Development releases do
+not change the formula.
